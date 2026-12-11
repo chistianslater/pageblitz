@@ -899,11 +899,8 @@
   outline: 2px solid #f5f2ea;
   outline-offset: 4px;
 }
-/* Solange das Intro liegt, bleibt die Auswahl dahinter ruhig — die
-   Vorschauen laden trotzdem schon und schimmern durch. */
-.pb-design-splash[data-intro="true"] .pb-design-splash-inner {
-  pointer-events: none;
-}
+/* Das Intro selbst fängt Eingaben ab. pointer-events:none am Elternteil
+   lässt skalierte iframes nach dem Schließen in Chromium nicht scrollen. */
 @media (prefers-reduced-motion: no-preference) {
   .pb-splash-intro {
     animation: pb-splash-intro-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
