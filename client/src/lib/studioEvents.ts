@@ -11,7 +11,7 @@ import { GA4_MEASUREMENT_ID, hasAnalyticsConsent } from "./consent";
  *
  * Beides nur mit Statistik-Einwilligung (lib/consent.ts): Clarity wird ohne
  * Einwilligung gar nicht geladen, und für GA prüfen wir die Einwilligung
- * ausdrücklich — `gtag` existiert wegen Google Ads auch ohne sie. Es gehen
+ * ausdrücklich — der `gtag`-Stub existiert auch ohne sie. Es gehen
  * keine personenbezogenen Daten raus, nur feste Ereignisnamen und grobe
  * Tags (Quelle, Status, Design — seit 2026-10-13 die System-ID).
  */

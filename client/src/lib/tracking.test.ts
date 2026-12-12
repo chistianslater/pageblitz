@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   resetPurchaseTracking,
   trackCtaClick,
+  trackConversion,
   trackPurchaseOnce,
 } from "./tracking";
 
@@ -33,6 +34,7 @@ describe("Sales-Tracking", () => {
     trackCtaClick("  Kostenlos starten  ");
 
     expect(gtag).toHaveBeenCalledWith("event", "cta_clicked", {
+      send_to: "G-3ZF2WR4VWF",
       cta_text: "Kostenlos starten",
       cta_location: "/",
       transport_type: "beacon",
@@ -53,5 +55,37 @@ describe("Sales-Tracking", () => {
     resetPurchaseTracking();
     expect(trackPurchaseOnce()).toBe(true);
     expect(gtag).toHaveBeenCalledTimes(2);
+  });
+  it("sendet Conversions ausschließlich an Pageblitz ohne direkten Ads-Ping", () => {
+    for (const event of [
+      "form_start",
+      "qualify_lead",
+      "close_convert_lead",
+      "purchase",
+    ] as const) {
+      gtag.mockClear();
+      trackConversion(event);
+      expect(gtag).toHaveBeenCalledTimes(1);
+      expect(gtag).toHaveBeenCalledWith(
+        "event",
+        event,
+        expect.objectContaining({
+          send_to: "G-3ZF2WR4VWF",
+        })
+      );
+    }
+  });
+
+  it("sendet ohne Einwilligung keine Conversion und verbraucht keinen Kauf-Marker", () => {
+    localStorage.clear();
+    trackConversion("qualify_lead");
+    expect(trackPurchaseOnce()).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+    localStorage.setItem(
+      "pageblitz_site_consent_v1",
+      JSON.stringify({ analytics: true })
+    );
+    expect(trackPurchaseOnce()).toBe(true);
+    expect(gtag).toHaveBeenCalledTimes(1);
   });
 });

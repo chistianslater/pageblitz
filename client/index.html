@@ -131,23 +131,14 @@
         wait_for_update: 500
       });
       gtag('js', new Date());
-      gtag('config', 'AW-16545728698');
     </script>
-    <!-- Third-Party-Skripte erst NACH dem ersten Paint (B6 Task 8): Google Ads
-         gtag.js (AW-16545728698, ~180 KB) und Rybbit Analytics (cookielos) wurden
-         vorher als async/defer im <head> angefordert und konkurrierten auf dem
-         mobilen Netz mit CSS/Font/JS um Bandbreite (Lighthouse: im LCP-Pfad).
-         Jetzt: nach `load` + requestIdleCallback (Fallback 1,5 s). Conversions
-         gehen nicht verloren — gtag() queued in dataLayer, bis gtag.js da ist;
-         Rybbit zählt den Pageview beim Laden. GA4, Clarity, Meta Pixel laden
-         weiterhin erst nach Cookie-Einwilligung (client/src/lib/consent.ts). -->
+    <!-- Google Ads nutzt die Pageblitz-GA4-Import-Conversions. Das gemeinsame
+         Ads-Tag lädt fremde Analytics-Ziele und darf hier nicht eingebunden sein.
+         GA4, Clarity und Meta laden nach Einwilligung (consent.ts).
+         Cookieloses Rybbit laden wir erst nach dem ersten Paint. -->
     <script>
       (function () {
         function loadThirdParty() {
-          var g = document.createElement('script');
-          g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtag/js?id=AW-16545728698';
-          document.head.appendChild(g);
           var r = document.createElement('script');
           r.defer = true;
           r.src = 'https://app.rybbit.io/api/script.js';
